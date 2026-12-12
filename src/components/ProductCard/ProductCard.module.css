@@ -1,0 +1,124 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  height: 414px;
+  width: 302px;
+  background-color: #fff;
+  border-radius: 16px;
+  padding: 16px 10px 16px 16px;
+}
+
+.container_middle {
+  display: flex;
+  width: 270px;
+  height: 30px;
+  gap: 10px;
+  padding-top: 15px;
+}
+
+.minusPlusB {
+  display: flex;
+  gap: 10px;
+  margin-left: auto;
+}
+
+.container_footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 33px;
+}
+
+.left {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.right {
+  font-size: 14px;
+  margin-top: 3px;
+  font-weight: 600;
+  color: #868e96;
+}
+
+.img {
+  width: 276px;
+  height: 276px;
+}
+
+.span {
+  font-size: 20px;
+  font-weight: 600;
+  padding-bottom: 5px;
+}
+
+.img_button {
+  width: 204px;
+  height: 44px;
+}
+
+.IconButtons,
+.AddCardButton {
+  background: transparent;
+  border: none;
+  padding: 0;
+  outline: none;
+  cursor: pointer;
+}
+
+.MinusButton {
+  width: 30px;
+  height: 30px;
+  background-image: url("../../assets/minus-button.svg");
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.PlusButton {
+  width: 30px;
+  height: 30px;
+  background-image: url("../../assets/plus-button.svg");
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.AddCardButton {
+  width: 204px;
+  height: 44px;
+  background-image: url("../../assets/defaultButton.svg");
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.inCartButton {
+  width: 204px;
+  height: 44px;
+  background-image: url("../../assets/button.svg");
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.specialButton {
+  padding-right: 3px;
+}
+
+.IconButtons:active,
+.AddCardButton:active {
+  transform: scale(0.95);
+}
+
+.AddCardButton:hover {
+  background-image: url("../../assets/hoverButton.svg");
+}
+
+.MinusButton:hover {
+  background-image: url("../../assets/minus-button-gray.svg");
+}
+
+.PlusButton:hover {
+  background-image: url("../../assets/plus-button-gray.svg");
+}

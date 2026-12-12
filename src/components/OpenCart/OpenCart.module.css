@@ -1,0 +1,95 @@
+.completeProductCard {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+  flex-grow: 1;
+}
+
+.Text {
+  margin-top: 10px;
+  font-size: 16px;
+  color: #868e96;
+}
+.MinusButton {
+  width: 30px;
+  height: 30px;
+  background-image: url("../../assets/minus-button.svg");
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.PlusButton {
+  width: 30px;
+  height: 30px;
+  background-image: url("../../assets/plus-button.svg");
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.IconButtons {
+  background: transparent;
+  border: none;
+  padding: 0;
+  outline: none;
+  cursor: pointer;
+}
+
+.emptyCart {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 20px;
+}
+
+.Btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: 140px;
+  margin-top: 20px;
+}
+
+.cartIntro {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.productPrice {
+  font-weight: 600;
+  font-size: 20px;
+  text-align: left;
+}
+
+.productWeight {
+  display: flex;
+  font-size: 14px;
+  color: #888;
+  width: 30px;
+  margin-bottom: 32px;
+}
+
+.eatImage {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+}
+
+.productTotal {
+  display: flex;
+  justify-content: space-between;
+  border-top: 2px solid #dee2e6;
+  height: 36px;
+  padding-top: 5px;
+  margin-top: auto;
+  align-items: center;
+}
+
+.footerSpan {
+  font-size: 16px;
+  font-weight: 600;
+  padding-top: 10px;
+}

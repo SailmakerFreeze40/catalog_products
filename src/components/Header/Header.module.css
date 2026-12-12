@@ -1,0 +1,47 @@
+.top {
+  display: flex;
+  gap: 20px;
+  justify-content: space-between;
+  align-items: center;
+  height: 59px;
+  padding: 10px;
+  background-color: white;
+  position: sticky;
+  top: 0;
+}
+
+.vegetable {
+  margin-left: 16px;
+  width: 209px;
+  height: 33px;
+}
+
+.cart {
+  width: 144px;
+  height: 44px;
+  background-image: url("../../assets/cart.svg");
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  border: none;
+  padding: 0;
+  outline: none;
+  cursor: pointer;
+  margin-right: 10px;
+}
+
+.cart:active {
+  transform: scale(0.95);
+}
+
+.cart:hover {
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.productPrice {
+  color: white;
+  margin-right: 2px;
+  font-size: 14px;
+  font-weight: 600;
+  color: black;
+}

@@ -1,0 +1,50 @@
+import classes from "./ProductCard.module.css";
+
+interface ProductCardProps {
+  card: {
+    id: number;
+    name: string;
+    price: number;
+    image: string;
+  };
+  count: number;
+  updateCart: (id: number, delta: number) => void;
+}
+
+export const ProductCard = ({ card, count, updateCart }: ProductCardProps) => {
+  const nameParts = card.name.split(" - ");
+  const productName = nameParts[0];
+  const productWeight = nameParts[1];
+
+  return (
+    <div key={card.id} className={classes.container}>
+      <img src={card.image} className={classes.img}></img>
+      <div className={classes.container_middle}>
+        <span className={classes.left}>{productName}</span>
+        <span className={classes.right}>{productWeight}</span>
+        <div className={classes.minusPlusB}>
+          <button
+            onClick={() => updateCart(card.id, -1)}
+            className={`${classes.IconButtons} ${classes.MinusButton}`}
+            id={card.id.toString()}
+          ></button>
+          <span>{count === 0 ? 1 : count}</span>
+          <button
+            onClick={() => updateCart(card.id, 1)}
+            className={`${classes.IconButtons} ${classes.PlusButton}`}
+            id={card.id.toString()}
+          ></button>
+        </div>
+      </div>
+      <div className={classes.container_footer}>
+        <span className={classes.span}>$ {card.price}</span>
+        <button
+          aria-label={productName}
+          onClick={() => updateCart(card.id, 1)}
+          id={card.id.toString()}
+          className={`${classes.AddCardButton} ${classes.specialButton} ${count > 0 && classes.inCartButton}`}
+        ></button>
+      </div>
+    </div>
+  );
+};
