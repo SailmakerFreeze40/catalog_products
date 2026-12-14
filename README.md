@@ -1,5 +1,1 @@
-Запуск:
-
-npm install 
-
-npm run dev
+Ссылка на проект: https://catalog-products-puce.vercel.app/
