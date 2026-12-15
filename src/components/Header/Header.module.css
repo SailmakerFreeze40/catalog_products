@@ -10,6 +10,10 @@
   top: 0;
 }
 
+.cartWrapper {
+  position: relative;
+}
+
 .vegetable {
   margin-left: 16px;
   width: 209px;

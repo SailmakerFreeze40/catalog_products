@@ -13,7 +13,8 @@
   width: 270px;
   height: 30px;
   gap: 10px;
-  padding-top: 15px;
+  padding-top: 10px;
+
 }
 
 .minusPlusB {
@@ -23,6 +24,8 @@
 }
 
 .container_footer {
+  height: 50px;
+  margin-top: 10px;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -67,8 +70,9 @@
 }
 
 .MinusButton {
-  width: 30px;
-  height: 30px;
+
+  min-width: 30px;
+  min-height: 30px;
   background-image: url("../../assets/minus-button.svg");
   background-size: contain;
   background-repeat: no-repeat;
@@ -76,8 +80,9 @@
 }
 
 .PlusButton {
-  width: 30px;
-  height: 30px;
+
+  min-width: 30px;
+  min-height: 30px;
   background-image: url("../../assets/plus-button.svg");
   background-size: contain;
   background-repeat: no-repeat;

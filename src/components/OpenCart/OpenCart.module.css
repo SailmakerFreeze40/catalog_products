@@ -48,7 +48,7 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  margin-left: 140px;
+  margin-left: 110px;
   margin-top: 20px;
 }
 
@@ -57,6 +57,8 @@
   align-items: center;
   gap: 10px;
 }
+
+
 
 .productPrice {
   font-weight: 600;

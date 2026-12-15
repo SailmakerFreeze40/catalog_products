@@ -1,4 +1,5 @@
 import classes from "./ProductCard.module.css";
+import { useState } from 'react'
 
 interface ProductCardProps {
   card: {
@@ -7,11 +8,11 @@ interface ProductCardProps {
     price: number;
     image: string;
   };
-  count: number;
-  updateCart: (id: number, delta: number) => void;
+  addCard: (id: number, qty: number) => void
 }
 
-export const ProductCard = ({ card, count, updateCart }: ProductCardProps) => {
+export const ProductCard = ({ card, addCard }: ProductCardProps) => {
+  const [localCount, setLocalCount] = useState(1);
   const nameParts = card.name.split(" - ");
   const productName = nameParts[0];
   const productWeight = nameParts[1];
@@ -24,13 +25,13 @@ export const ProductCard = ({ card, count, updateCart }: ProductCardProps) => {
         <span className={classes.right}>{productWeight}</span>
         <div className={classes.minusPlusB}>
           <button
-            onClick={() => updateCart(card.id, -1)}
+            onClick={() => setLocalCount(c => Math.max(1, c-1))}
             className={`${classes.IconButtons} ${classes.MinusButton}`}
             id={card.id.toString()}
           ></button>
-          <span>{count === 0 ? 1 : count}</span>
+          <span>{localCount}</span>
           <button
-            onClick={() => updateCart(card.id, 1)}
+            onClick={() => setLocalCount(c => c+1)}
             className={`${classes.IconButtons} ${classes.PlusButton}`}
             id={card.id.toString()}
           ></button>
@@ -40,9 +41,9 @@ export const ProductCard = ({ card, count, updateCart }: ProductCardProps) => {
         <span className={classes.span}>$ {card.price}</span>
         <button
           aria-label={productName}
-          onClick={() => updateCart(card.id, 1)}
+          onClick={() => addCard(card.id, localCount)}
           id={card.id.toString()}
-          className={`${classes.AddCardButton} ${classes.specialButton} ${count > 0 && classes.inCartButton}`}
+          className={`${classes.AddCardButton} ${classes.specialButton}`}
         ></button>
       </div>
     </div>

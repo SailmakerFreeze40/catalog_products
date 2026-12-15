@@ -19,6 +19,14 @@ function App() {
   const [allProducts, setAllProducts] = useState<Product[]>([]);
   const [isLoading, setIsLoading] = useState(true);
 
+  const addCard = (id: number, qty: number) => {
+    setCart((prev) => ({
+      ...prev, [id]: (prev[id] || 0) + qty,
+    }));
+  };
+
+  const totalCount = Object.values(cart).reduce((sum, item) => sum + item, 0)
+
   const updateCart = (id: number, delta: number) => {
     setCart((prev) => {
       const currentCount = prev[id] || 0;
@@ -67,11 +75,21 @@ function App() {
 
   return (
     <MantineProvider>
-      <div style={{ maxWidth: "1440px", margin: "0 auto", width: "100%" }}>
+      <div style={{ maxWidth: "1440px", margin: "0 auto", width: "100%",position:'relative' }}>
         <Header
           onCartClick={onCartClick}
-          cartCount={Object.keys(cart).length}
-          totalPrice={totalPrice}
+          totalCount={totalCount}
+          cartModal={
+          isModalOpen ? (
+             <OpenCart
+            cart={cart}
+            updateCart={updateCart}
+            onClose={() => setIsModalOpen(false)}
+            allProducts={allProducts}
+            totalPrice={totalPrice}
+          />
+          ) : null
+          }
         />
         <h2 style={{ marginLeft: "85px" }}>Catalog</h2>
         {isLoading ? (
@@ -79,16 +97,7 @@ function App() {
             <Loader color="green" size="xl" type="dots" />
           </Center>
         ) : (
-          <Body cart={cart} updateCart={updateCart} allProducts={allProducts} />
-        )}
-        {isModalOpen && (
-          <OpenCart
-            cart={cart}
-            updateCart={updateCart}
-            onClose={() => setIsModalOpen(false)}
-            allProducts={allProducts}
-            totalPrice={totalPrice}
-          />
+          <Body allProducts={allProducts} addCard={addCard} />
         )}
       </div>
     </MantineProvider>

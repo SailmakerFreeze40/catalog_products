@@ -4,30 +4,28 @@ import classes from "./Header.module.css";
 
 interface HeaderProps {
   onCartClick: () => void;
-  cartCount: number;
-  totalPrice: number;
+  totalCount: number;
+  cartModal?: React.ReactNode;
 }
 
-export const Header = ({ onCartClick, cartCount, totalPrice }: HeaderProps) => {
+export const Header = ({ onCartClick, totalCount, cartModal }: HeaderProps) => {
   return (
-    <>
       <div className={classes.top}>
         <img src={VegShopImg} className={classes.vegetable} />
+        <div className={classes.cartWrapper}>
         <button
           className={classes.cart}
           onClick={onCartClick}
           aria-label="Cart"
         >
-          {cartCount > 0 && (
-            <Badge c="black" bg="white" px="6" style={{ marginRight: "75px" }}>
-              {cartCount}
+          {totalCount > 0 && (
+            <Badge c="black" bg="white" px="6" style={{ marginRight: "100px" }}>
+              {totalCount}
             </Badge>
           )}
-          {totalPrice > 0 && (
-            <span className={classes.productPrice}>${totalPrice}</span>
-          )}
         </button>
+        {cartModal}
       </div>
-    </>
+      </div>
   );
 };
